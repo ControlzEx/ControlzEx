@@ -833,7 +833,7 @@ namespace ControlzEx.Controls.Internal
         private unsafe HT WmNcHitTest(IntPtr lParam)
         {
             if (this.IsDisposed
-                || this.targetWindow.ResizeMode == ResizeMode.NoResize)
+                || this.targetWindow.ResizeMode is ResizeMode.NoResize or ResizeMode.CanMinimize)
             {
                 return HT.NOWHERE;
             }
